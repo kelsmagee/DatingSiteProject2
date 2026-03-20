@@ -1,0 +1,256 @@
+﻿
+/* mobile first design -- everything down to the media query is for mobile */
+body {
+    margin: 0; /* no white border around browser window */
+    font-family: sans-serif; /* no tails on the font like Times New Roman */
+/*    background-color: #A6A26D !important;*/
+    background: #FAFAFA;
+}
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: white;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 12px;
+    border: 1px solid #c8a882;
+}
+
+.profile-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #A55129;
+    flex-shrink: 0;
+}
+.navbar-brand {
+    color: #9E99BF !important;
+    font-weight: 700;
+    font-size: 1.4rem;
+}
+#titleNav {
+    /* mobile: title on top of nav */
+    display: flex;
+    flex-direction: column;
+    /* fixed to top */
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1;
+    padding: 1rem;
+    /*    background-color: #73463C;*/
+    background: white;
+    border-bottom: 1px solid #E5E5E5;
+}
+
+#title {
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 0.1rem; /* spaces out letters a bit */
+    white-space: nowrap; /* don't allow the title to wrap */
+    color: #9E99BF;
+}
+
+#nav {
+    font-size: 1rem;
+    padding-top: 1rem;
+    white-space: nowrap;
+    text-align: right;
+    color: #9E99BF;
+}
+
+    #nav a {
+        text-decoration: none; /* Do not want links in "nav" to be underlined */
+        color: #9E99BF;
+    }
+        /* anchor pseudo classes */
+        #nav a:link {
+            color: #9E99BF;
+        }
+        /* unvisited link in nav bar is gray */
+/*        #nav a:visited {
+            color: #352F59;
+        }*/
+        #nav a:hover {
+            color: #352F59;
+        }
+
+#content { /* only put styles in here that you want for all content. 
+              dont put styles that are specific to your home content. */
+
+    padding: 1rem;
+    /* for mobile the titleNav is taller, needs more top padding */
+    margin-top: 7rem;
+    /* dont allow footer to cover up bottom of content */
+    margin-bottom: 2.5rem;
+}
+
+
+#footer {
+    /* Fix the footer at the bottom, and make sure (z-index) it's on top of content */
+    position: fixed;
+    bottom: 0px;
+    z-index: 1;
+    background-color: #225129;
+    padding: 0.5rem;
+    font-size: 1rem;
+    text-align: center;
+    width: 100%;
+    color: white;
+}
+
+#titleNav, #footer {
+    /* give a little "3D" effect to the edges of titleNav and footer */
+    box-shadow: 0rem 0rem 1rem rgba(0,0,0);
+    left: 0px;
+    height: 56px;
+}
+
+
+/*card view for profiles*/
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.p-card {
+    background: #fff;
+    border-radius: 18px;
+    border: 1px solid #e0d5c5;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+    .p-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+
+    .p-card img {
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        display: block;
+        background: #f0e8dc;
+    }
+
+.p-card-body {
+    padding: 14px 16px 16px;
+}
+
+.p-card-name {
+    font-size: 17px;
+    font-weight: 600;
+    color: #2c1a0e;
+    margin: 0 0 2px;
+}
+
+.p-card-sub {
+    font-size: 13px;
+    color: #888;
+    margin: 0 0 8px;
+}
+
+.commit-badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: #e8f0fc;
+    color: #2a5bbf;
+    border: 1px solid #c0d0f0;
+    margin-bottom: 10px;
+}
+
+.p-card-desc {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+    margin: 0 0 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.p-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.p-tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: #f5efe4;
+    color: #7a5c3e;
+    border: 1px solid #e0d5c5;
+}
+
+.p-card-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-view {
+    flex: 1;
+    padding: 8px;
+    border-radius: 10px;
+    border: 1px solid #c8a882;
+    background: transparent;
+    color: #5a3e28;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.btn-like {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid #f09595;
+    background: #9E99BF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.btn-primary {
+    background: #9E99BF !important;
+    border-color: #9E99BF !important;
+}
+    .btn-primary:hover {
+        background-color: #857fc0 !important;
+        border-color: #857fc0 !important;
+    }
+    .btn-primary:focus,
+    .btn-primary:active {
+        background-color: #9E99BF !important;
+        border-color: #9E99BF !important;
+        box-shadow: none !important;
+    }
+
+
+/* desktop only */
+@media only screen and (min-width: 38rem) { /* this size is tailored to size of "web site title" */
+
+    /* in desktop the titleNav is not as tall, so less top margin needed to prevent titleNav from hiding top of for content */
+    #content {
+        margin-top: 4.5rem;
+        /* color: red;  /* I added this to debug when the desktop rules kick in */
+    }
+
+    #titleNav {
+        /* flex attributes */
+        flex-direction: row;
+        justify-content: space-between; /* flex attribute will push title left and nav right, with "space between" */
+    }
+}
